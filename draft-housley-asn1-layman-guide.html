@@ -25,17 +25,17 @@ have IETF community consensus. This memo offers tutorial information.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.9.0
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.3
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-housley-asn1-layman-guide.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1051,11 +1051,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Layman's Guide to ASN.1</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Kaliski, et al.</td>
-<td class="center">Expires 18 May 2027</td>
+<td class="center">Expires 20 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1068,12 @@ svg {
 <dd class="internet-draft">draft-housley-asn1-layman-guide-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-14" class="published">14 November 2026</time>
+<time datetime="2026-12-17" class="published">17 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-18">18 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-20">20 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1126,7 +1126,7 @@ have IETF community consensus. This memo offers tutorial information.<a href="#s
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 18 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 20 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2852,7 +2852,7 @@ AlgorithmIdentifier ::= SEQUENCE {
   parameters ANY DEFINED BY algorithm OPTIONAL }
 </pre><a href="#section-5.3-9" class="pilcrow">¶</a>
 </div>
-<p id="section-5.3-10">Here the actual type of the <code>parameter</code> component depends on
+<p id="section-5.3-10">Here the actual type of the <code>parameters</code> component depends on
 the value of the <code>algorithm</code> component. The actual type would
 be defined in the registration of object identifier values
 for the <code>algorithm</code> component.<a href="#section-5.3-10" class="pilcrow">¶</a></p>
@@ -2862,7 +2862,7 @@ for the <code>algorithm</code> component.<a href="#section-5.3-10" class="pilcro
 <a href="#section-5.3.1" class="section-number selfRef">5.3.1. </a><a href="#name-ber-encoding-3" class="section-name selfRef">BER Encoding</a>
           </h4>
 <p id="section-5.3.1-1">Same as the BER encoding of the actual value.<a href="#section-5.3.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.3.1-2">Example: The BER encoding of the value of the <code>parameter</code>
+<p id="section-5.3.1-2">Example: The BER encoding of the value of the <code>parameters</code>
 component is the BER encoding of the value of the actual
 type as defined in the registration of object identifier
 values for the <code>algorithm</code> component.<a href="#section-5.3.1-2" class="pilcrow">¶</a></p>
@@ -2896,7 +2896,7 @@ AlgorithmIdentifier{ALGORITHM:AlgorithmSet} ::= SEQUENCE {
 </div>
 <p id="section-5.3.2-5">Of course, the BER and DER encoding are unchanged.<a href="#section-5.3.2-5" class="pilcrow">¶</a></p>
 <p id="section-5.3.2-6">The <code>AlgorithmSet</code> makes it easier for implementors to determine all
-of the algorithm identifiers and the associated type for parameters, if
+of the algorithm identifiers and the associated type for <code>parameters</code>, if
 any are defined.<a href="#section-5.3.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -3523,8 +3523,8 @@ OCTET STRING [(SIZE ({size | size1..size2}))]
 </pre><a href="#section-5.11-4" class="pilcrow">¶</a>
 </div>
 <p id="section-5.11-5">where <code>'size'</code>, <code>'size1'</code>, and <code>'size2'</code> are optional size constraints.
-In the <code>OCTET STRING SIZE (size)</code> form, the octet string must
-have <code>'size'</code> octets. In the <code>OCTET STRING SIZE (size1..size2)</code>
+In the <code>OCTET STRING (SIZE (size))</code> form, the octet string must
+have <code>'size'</code> octets. In the <code>OCTET STRING (SIZE (size1..size2))</code>
 form, the octet string must have between <code>'size1'</code> and <code>'size2'</code>
 octets. In the <code>OCTET STRING</code> form, the octet string can have
 any size.<a href="#section-5.11-5" class="pilcrow">¶</a></p>
@@ -3906,7 +3906,7 @@ occurrences in the collection, in order of occurrence.<a href="#section-5.15.2-1
 <a href="#section-5.16" class="section-number selfRef">5.16. </a><a href="#name-set" class="section-name selfRef">SET</a>
         </h3>
 <p id="section-5.16-1">The <code>SET</code> type denotes an unordered collection of one or more
-types.  The <code>SET</code> type is used in the <code>ESSSecurityLabel</code> type <span>[<a href="#RFC5035" class="cite xref">RFC5035</a>]</span>.<a href="#section-5.16-1" class="pilcrow">¶</a></p>
+types.<a href="#section-5.16-1" class="pilcrow">¶</a></p>
 <p id="section-5.16-2">ASN.1 notation:<a href="#section-5.16-2" class="pilcrow">¶</a></p>
 <div class="lang-asn.1 sourcecode" id="section-5.16-3">
 <pre>
@@ -3930,7 +3930,7 @@ component when the component is absent.<a href="#section-5.16-5" class="pilcrow"
 <p id="section-5.16-6">The types must have distinct tags. This requirement is
 typically satisfied with explicit or implicit tagging on
 some of the components.<a href="#section-5.16-6" class="pilcrow">¶</a></p>
-<p id="section-5.16-7">Example. The <code>SET</code> type is used in the <code>ESSSecurityLabel</code> type <span>[<a href="#RFC5035" class="cite xref">RFC5035</a>]</span>.<a href="#section-5.16-7" class="pilcrow">¶</a></p>
+<p id="section-5.16-7">Example. The <code>SET</code> type is used for the <code>ESSSecurityLabel</code> type <span>[<a href="#RFC5035" class="cite xref">RFC5035</a>]</span>.<a href="#section-5.16-7" class="pilcrow">¶</a></p>
 <div class="lang-asn.1 sourcecode" id="section-5.16-8">
 <pre>
 ESSSecurityLabel ::= SET {
@@ -4087,8 +4087,8 @@ LessThanOrEqual(byte[] encA, byte[] encB)
 <p id="section-5.16.2-7">The comparison stops at the last octet the two encodings have in common. This is consistent with the padding described above because, for two definite-length DER encodings with the same tag, the length octets differ before the contents octets do, so one encoding can never be a strict prefix of the other.<a href="#section-5.16.2-7" class="pilcrow">¶</a></p>
 <p id="section-5.16.2-8">NOTE: As you can see from the <code>LessThanOrEqual()</code> function, <code>SET</code> elements in DER encodings are ordered first according to their tags (class and number), but the <code>CONSTRUCTED</code> bit is not part of the tag.<a href="#section-5.16.2-8" class="pilcrow">¶</a></p>
 <p id="section-5.16.2-9">Links to examples of different implementations of the DER <code>SET</code> sort can be found in <a href="#_section-7" class="auto internal xref">Section 7</a>.<a href="#section-5.16.2-9" class="pilcrow">¶</a></p>
-<p id="section-5.16.2-10">For <code>SET OF</code> (see below), this is unimportant. In many cases, all of the elements have the same tag, therefore DER encoding requires sorting of the encoded form of the set elements. When the tags are the same, the elements are effectively ordered according to their length and contents octets.<a href="#section-5.16.2-10" class="pilcrow">¶</a></p>
-<p id="section-5.16.2-11">For <code>SET</code>, the elements will have distinct tags, and each will be in constructed or primitive form accordingly. Failing to ignore the <code>CONSTRUCTED</code> bit could therefore lead to ordering inversions, so in general it is best to make sure it is not present in the encoding of the tag.<a href="#section-5.16.2-11" class="pilcrow">¶</a></p>
+<p id="section-5.16.2-10">For <code>SET OF</code> (see below), this is unimportant. All elements have the same tag and DER requires them to either all be in constructed form or all in primitive form, according to that tag. The elements are effectively ordered according to their contents octets.<a href="#section-5.16.2-10" class="pilcrow">¶</a></p>
+<p id="section-5.16.2-11">For <code>SET</code>, the elements will have distinct tags, and each will be in constructed or primitive form accordingly. Failing to ignore the <code>CONSTRUCTED</code> bit could therefore lead to ordering inversions, so in general it is best to make sure it is not present in the encoding of the tag on comparison.<a href="#section-5.16.2-11" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -4149,8 +4149,9 @@ occurrences in the collection, in any order.<a href="#section-5.17.1-1" class="p
 <a href="#section-5.17.2" class="section-number selfRef">5.17.2. </a><a href="#name-der-encoding-17" class="section-name selfRef">DER Encoding</a>
           </h4>
 <p id="section-5.17.2-1">Constructed. The contents octets are the same as
-for the BER encoding, except that there is an order
-of elements imposed on the DER encoding. Lexicographic
+for the BER encoding, except that each occurrence is DER encoded,
+and there is an order, namely
+ascending lexicographic order of the DER encodings. Lexicographic
 comparison of two different BER encodings is done as
 follows: Logically pad the shorter BER encoding after the
 last octet with dummy octets that are smaller in value than
@@ -4755,7 +4756,7 @@ Bits 8 and 7 have value "0" since <code>SEQUENCE</code> is in the
 universal class. Bit 6 has value "1" since the encoding is
 constructed. The length octets follow the short form, and
 the contents octets are the concatenation of the DER
-encodings of the attributeType and attributeValue
+encodings of the type and value
 components.<a href="#section-6.2.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>

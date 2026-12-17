@@ -5,12 +5,12 @@
 Network Working Group                                         B. Kaliski
 Internet-Draft                                             Verisign Labs
 Intended status: Informational                                C. Bonnell
-Expires: 18 May 2027                                TurboLight Solutions
+Expires: 20 June 2027                               TurboLight Solutions
                                                                  D. Hook
                                                                Keyfactor
                                                               R. Housley
                                                           Vigil Security
-                                                        14 November 2026
+                                                        17 December 2026
 
 
           A Layman's Guide to a Subset of ASN.1, BER, and DER
@@ -42,7 +42,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 May 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -961,7 +961,7 @@ Table of Contents
      algorithm OBJECT IDENTIFIER,
      parameters ANY DEFINED BY algorithm OPTIONAL }
 
-   Here the actual type of the parameter component depends on the value
+   Here the actual type of the parameters component depends on the value
    of the algorithm component.  The actual type would be defined in the
    registration of object identifier values for the algorithm component.
 
@@ -969,7 +969,7 @@ Table of Contents
 
    Same as the BER encoding of the actual value.
 
-   Example: The BER encoding of the value of the parameter component is
+   Example: The BER encoding of the value of the parameters component is
    the BER encoding of the value of the actual type as defined in the
    registration of object identifier values for the algorithm component.
 
@@ -1438,10 +1438,10 @@ Table of Contents
    OCTET STRING [(SIZE ({size | size1..size2}))]
 
    where 'size', 'size1', and 'size2' are optional size constraints.  In
-   the OCTET STRING SIZE (size) form, the octet string must have 'size'
-   octets.  In the OCTET STRING SIZE (size1..size2) form, the octet
-   string must have between 'size1' and 'size2' octets.  In the OCTET
-   STRING form, the octet string can have any size.
+   the OCTET STRING (SIZE (size)) form, the octet string must have
+   'size' octets.  In the OCTET STRING (SIZE (size1..size2)) form, the
+   octet string must have between 'size1' and 'size2' octets.  In the
+   OCTET STRING form, the octet string can have any size.
 
    Example: The PBEParameter type in [RFC8018] has a component of type
    OCTET STRING:
@@ -1719,7 +1719,6 @@ Table of Contents
 5.16.  SET
 
    The SET type denotes an unordered collection of one or more types.
-   The SET type is used in the ESSSecurityLabel type [RFC5035].
 
    ASN.1 notation:
 
@@ -1744,7 +1743,7 @@ Table of Contents
    satisfied with explicit or implicit tagging on some of the
    components.
 
-   Example.  The SET type is used in the ESSSecurityLabel type
+   Example.  The SET type is used for the ESSSecurityLabel type
    [RFC5035].
 
    ESSSecurityLabel ::= SET {
@@ -1872,17 +1871,16 @@ Table of Contents
    Links to examples of different implementations of the DER SET sort
    can be found in Section 7.
 
-   For SET OF (see below), this is unimportant.  In many cases, all of
-   the elements have the same tag, therefore DER encoding requires
-   sorting of the encoded form of the set elements.  When the tags are
-   the same, the elements are effectively ordered according to their
-   length and contents octets.
+   For SET OF (see below), this is unimportant.  All elements have the
+   same tag and DER requires them to either all be in constructed form
+   or all in primitive form, according to that tag.  The elements are
+   effectively ordered according to their contents octets.
 
    For SET, the elements will have distinct tags, and each will be in
    constructed or primitive form accordingly.  Failing to ignore the
    CONSTRUCTED bit could therefore lead to ordering inversions, so in
    general it is best to make sure it is not present in the encoding of
-   the tag.
+   the tag on comparison.
 
 5.17.  SET OF
 
@@ -1928,13 +1926,14 @@ Table of Contents
 5.17.2.  DER Encoding
 
    Constructed.  The contents octets are the same as for the BER
-   encoding, except that there is an order of elements imposed on the
-   DER encoding.  Lexicographic comparison of two different BER
-   encodings is done as follows: Logically pad the shorter BER encoding
-   after the last octet with dummy octets that are smaller in value than
-   any normal octet.  Scan the BER encodings from left to right until a
-   difference is found.  The smaller-valued BER encoding is the one with
-   the smaller-valued octet at the point of difference.
+   encoding, except that each occurrence is DER encoded, and there is an
+   order, namely ascending lexicographic order of the DER encodings.
+   Lexicographic comparison of two different BER encodings is done as
+   follows: Logically pad the shorter BER encoding after the last octet
+   with dummy octets that are smaller in value than any normal octet.
+   Scan the BER encodings from left to right until a difference is
+   found.  The smaller-valued BER encoding is the one with the smaller-
+   valued octet at the point of difference.
 
    There are some widely used ASN.1 specifications that define an
    OPTIONAL SET OF component without a size constraint.  In this case,
@@ -2382,7 +2381,7 @@ Table of Contents
    value "0" since SEQUENCE is in the universal class.  Bit 6 has value
    "1" since the encoding is constructed.  The length octets follow the
    short form, and the contents octets are the concatenation of the DER
-   encodings of the attributeType and attributeValue components.
+   encodings of the type and value components.
 
 6.2.4.  RelativeDistinguishedName
 
