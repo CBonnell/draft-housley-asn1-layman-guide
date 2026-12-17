@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-17T06:48:49.921227+00:00",
+  "timestamp": "2026-12-17T04:49:35.501568+00:00",
   "repo": "CBonnell/draft-housley-asn1-layman-guide",
   "labels": [
     {
@@ -1575,7 +1575,7 @@
       "labels": [],
       "body": "Trimmed down previous PR capturing a couple of things that were missed in the previous cherry pick. I found another parameter that needed an s! Also a SIZE without () around it and some additional fields that were given their type names, rather than actual names.",
       "createdAt": "2026-11-15T06:10:59Z",
-      "updatedAt": "2026-11-15T06:24:15Z",
+      "updatedAt": "2026-12-16T18:09:49Z",
       "baseRepository": "CBonnell/draft-housley-asn1-layman-guide",
       "baseRefName": "main",
       "baseRefOid": "bafdae6fc6aa4c43ff17ccd9fa18395ebb3d0adb",
@@ -1587,7 +1587,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOSVefs8AAAABfB5ppQ",
+          "commit": {
+            "abbreviatedOid": "b1cb454"
+          },
+          "author": "CBonnell",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T18:09:49Z",
+          "updatedAt": "2026-12-16T18:09:49Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
