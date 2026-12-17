@@ -333,8 +333,8 @@ tags.
 |OCTET STRING            |4                  |04                      |
 |NULL                    |5                  |05                      |
 |OBJECT IDENTIFIER       |6                  |06                      |
-|UTF8String              |12                 |0c                      |
-|RELATIVE-OID            |13                 |0d                      |
+|UTF8String              |12                 |0C                      |
+|RELATIVE-OID            |13                 |0D                      |
 |SEQUENCE and SEQUENCE OF|16                 |10                      |
 |SET and SET OF          |17                 |11                      |
 |PrintableString         |19                 |13                      |
@@ -597,7 +597,7 @@ value "1" and bits 7-1 give the number of
 additional length octets. Second and following
 octets give the length, base 256, most significant
 digit first. For example, the length for an encoding that has 3200 contents octets would
-encode as `82 0c 80`, the first octet indicating that the length is in the
+encode as `82 0C 80`, the first octet indicating that the length is in the
 following 2 octets give the value of the length.
 
 contents octets.
@@ -678,7 +678,7 @@ contents octets.
 * For simple string types and types derived from
 them by implicit tagging, the concatenation of the
 BER encodings of consecutive substrings of the
-value (underlying value for implicit tagging). For example, an `OCTET STRING` of length 8 encoded as a definite-length constructed encoding would encode as: `24 0c 04 04 00000000 04 04 00000000`.
+value (underlying value for implicit tagging). For example, an `OCTET STRING` of length 8 encoded as a definite-length constructed encoding would encode as: `24 0C 04 04 00000000 04 04 00000000`.
 
 >
 * For structured types and types derived from them
@@ -829,7 +829,7 @@ Example: The BER encoding of the `attributes` component of a
 `PrivateKeyInfo` value is as follows:
 
 >
-* the identifier octets are `a0`, because `Attributes` is a
+* the identifier octets are `A0`, because `Attributes` is a
 `SET OF` type and its BER encoding is therefore always constructed
 
 >
@@ -912,7 +912,7 @@ Example: the BER encoding of the content component of a
 `ContentInfo` value is as follows:
 
 >
-* identifier octets are `a0`
+* identifier octets are `A0`
 
 >
 * length octets represent the length of the BER
@@ -1188,7 +1188,7 @@ tags makes it possible to distinguish between their BER
 encodings.
 
 Example: The identifier octets for the BER encoding are `30`
-if the chosen alternative is `certificate`, and `a0` if the
+if the chosen alternative is `certificate`, and `A0` if the
 chosen alternative is `extendedCertificate`.
 
 ###DER Encoding
@@ -1482,7 +1482,7 @@ In the `OCTET STRING (SIZE (size))` form, the octet string must
 have `'size'` octets. In the `OCTET STRING (SIZE (size1..size2))`
 form, the octet string must have between `'size1'` and `'size2'`
 octets. In the `OCTET STRING` form, the octet string can have
-any size.
+any size, including zero.
 
 Example: The `PBEParameter` type in {{RFC8018}} has a component of type
 `OCTET STRING`:
@@ -1525,7 +1525,7 @@ Example: The DER encoding of the `OCTET STRING` value `01 23 45
 67 89 AB CD EF` is
 
 ~~~
-04 08 01 23 45 67 89 ab cd ef
+04 08 01 23 45 67 89 AB CD EF
 ~~~
 
 ##PrintableString  {#section-5-12}
@@ -1654,11 +1654,11 @@ independently.
 
 Example: The BER encoding of the `RELATIVE-OID` value
 { 32473 3 2 } encodes 32473 = 1 * 128^2 + 125 * 128 + 89 (decimal) as
-`81 fd 59`, 3 as `03`, and 2 as `02`. This leads to the following BER
+`81 FD 59`, 3 as `03`, and 2 as `02`. This leads to the following BER
 encoding:
 
 ~~~
-0d 05 81 fd 59 03 02
+0D 05 81 FD 59 03 02
 ~~~
 
 ###DER Encoding
@@ -2072,7 +2072,7 @@ octets and whether the encoding is primitive or constructed:
    04 09 70 75 62 6C 69 71 75 65 73
 ~~~
 
-The eight-bit character `c2` is a T.61 prefix that adds an
+The eight-bit character `C2` is a T.61 prefix that adds an
 acute accent (') to the next character.
 
 ###DER Encoding
@@ -2507,7 +2507,7 @@ definite-length method:
    06 03 55 04 0A
    13 0C ... 63 2E
 
-30 0d                                  commonName = "User 1"
+30 0D                                  commonName = "User 1"
    06 03 55 04 03
    13 06 ... 20 31
 ~~~
@@ -2528,13 +2528,13 @@ values, so their DER encodings follow the constructed,
 definite-length method:
 
 ~~~
-31 0b
+31 0B
    30 09 ... 55 53
 
 31 15
    30 13 ... 63 2E
 
-31 0f
+31 0F
    30 0D ... 20 31
 ~~~
 
@@ -2581,7 +2581,7 @@ same as that of the `RDNSequence` value:
          13 02 55 53                   attributeValue = "US"
    31 15
       30 13
-         06 03 55 04 0a     attributeType = organizationName
+         06 03 55 04 0A     attributeType = organizationName
          13 0C               attributeValue = "Example Inc."
             45 78 61 6D 70 6C 65 20 49 6E 63 2E
    31 0F
